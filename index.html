@@ -37,6 +37,7 @@
     <img class="portrait" alt="">
     <b></b>
     <button class="lock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/><path d="M12 15v2"/></svg></button>
+    <button class="choose" aria-haspopup="dialog" aria-controls="picker" title="エージェントを変更"></button>
     <div class="info"><div class="role"><img alt=""><span></span></div><h2></h2></div>
    </div>
    <label class="player"><svg><use href="#user"/></svg><input maxlength="24" type="text" autocomplete="off"><svg><use href="#edit"/></svg></label>
@@ -53,17 +54,25 @@
  </section>
 </main>
 <footer class="wrap">VALO PICK は Riot Games の公認・提携サービスではありません。<br>© Riot Games, Inc. &nbsp; / &nbsp; Data &amp; Images via <a href="https://valorant-api.com/">Valorant-API</a></footer>
-<dialog aria-labelledby="title">
+<dialog id="helpDialog" aria-labelledby="title">
  <h2 id="title">使い方</h2>
  <h3>プレイヤー名は任意です</h3>
  <p>カード下の欄に名前を入れると、その人の担当が決まります。空欄を含め、5人のエージェントを重複なしで選びます。</p>
  <h3>全ロールを含める</h3>
  <p>オンにして抽選すると、デュエリスト、イニシエーター、センチネル、コントローラーを最低1人ずつ選びます。オフならロールの制限はありません。</p>
- <h3>残したいエージェントは鍵で固定</h3>
+ <h3>エージェントを選んで固定</h3>
+ <p>画像やエージェント名を押すと、好きなエージェントを選べます。ほかの枠で使用中なら、2人の担当が入れ替わります。固定中の枠は先に鍵を解除してください。</p>
  <p>鍵を押したカードは次の抽選でも変わりません。もう一度押すと解除できます。</p>
  <h3>マップと結果の共有</h3>
  <p>マップはエージェントと別に抽選できます。「結果をコピー」で現在の編成とマップをまとめて共有できます。</p>
  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<dialog id="picker" aria-labelledby="pickerTitle" aria-describedby="pickerHint">
+ <div class="pickerHead">
+  <div><h2 id="pickerTitle">エージェントを選択</h2><button id="closePicker" aria-label="閉じる" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <p id="pickerHint">使用中なら担当を入れ替えます。選んだ後、カードの鍵で固定できます。</p>
+ </div>
+ <div id="choices"></div>
 </dialog>
 <div id="toast" role="status"></div>
 </body></html>
