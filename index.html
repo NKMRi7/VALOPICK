@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<title>VALO PICK | VALORANT ランダムピック</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.4 1-2 1.2-2 2.7M12 17h.01"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3c6 0 8 14 14 14h3m-4-4 4 4-4 4M2 19h3c2 0 3.5-1.8 5-4m4-6c1.5-2.2 3-4 5-4h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM15 5l4 4"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header><div class="wrap">
+ <div class="brand"><img src="./mark.svg" alt="">VALO<span>PICK</span></div>
+ <button id="guide"><svg><use href="#help"/></svg>使い方</button>
+</div></header>
+<main class="wrap">
+ <div class="heading">
+  <h1>AGENT PICK</h1>
+  <label class="option"><input type="checkbox" id="balanced" checked><svg><use href="#check"/></svg>全ロールを含める<span id="icons"></span></label>
+ </div>
+ <div id="cards"></div>
+ <template id="card">
+  <article>
+   <div class="visual">
+    <img class="portrait" alt="">
+    <b></b>
+    <button class="lock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/><path d="M12 15v2"/></svg></button>
+    <div class="info"><div class="role"><img alt=""><span></span></div><h2></h2></div>
+   </div>
+   <label class="player"><svg><use href="#user"/></svg><input maxlength="24" type="text" autocomplete="off"><svg><use href="#edit"/></svg></label>
+  </article>
+ </template>
+ <div class="actions">
+  <button id="roll"><svg><use href="#shuffle"/></svg>エージェントを抽選</button>
+  <button id="share"><svg><use href="#copy"/></svg>結果をコピー</button>
+ </div>
+ <section class="map">
+  <img id="landscape" alt="">
+  <div><h2><svg><use href="#pin"/></svg>MAP PICK</h2><strong id="mapName"></strong></div>
+  <button id="rerollMap"><svg><use href="#shuffle"/></svg>マップを抽選</button>
+ </section>
+</main>
+<footer class="wrap">VALO PICK は Riot Games の公認・提携サービスではありません。<br>© Riot Games, Inc. &nbsp; / &nbsp; Data &amp; Images via <a href="https://valorant-api.com/">Valorant-API</a></footer>
+<dialog aria-labelledby="title">
+ <h2 id="title">使い方</h2>
+ <h3>プレイヤー名は任意です</h3>
+ <p>カード下の欄に名前を入れると、その人の担当が決まります。空欄を含め、5人のエージェントを重複なしで選びます。</p>
+ <h3>全ロールを含める</h3>
+ <p>オンにして抽選すると、デュエリスト、イニシエーター、センチネル、コントローラーを最低1人ずつ選びます。オフならロールの制限はありません。</p>
+ <h3>残したいエージェントは鍵で固定</h3>
+ <p>鍵を押したカードは次の抽選でも変わりません。もう一度押すと解除できます。</p>
+ <h3>マップと結果の共有</h3>
+ <p>マップはエージェントと別に抽選できます。「結果をコピー」で現在の編成とマップをまとめて共有できます。</p>
+ <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>
