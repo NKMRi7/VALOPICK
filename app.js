@@ -32,10 +32,13 @@ const cards = team.map((_, index) => {
   const input = card.querySelector('input');
   input.placeholder = 'プレイヤー ' + (index + 1);
   input.setAttribute('aria-label', input.placeholder + ' の名前（任意）');
-  const lock = card.querySelector('button');
+  const choose = card.querySelector('.choose');
+  choose.onclick = () => openPicker(index);
+  const lock = card.querySelector('.lock');
   lock.onclick = () => {
     lock.setAttribute('aria-pressed', lock.getAttribute('aria-pressed') !== 'true');
-    lock.title = lock.matches('[aria-pressed=true]') ? '固定を解除' : 'エージェントを固定';
+    choose.disabled = lock.matches('[aria-pressed=true]');
+    lock.title = choose.disabled ? '固定を解除' : 'エージェントを固定';
   };
   lock.title = 'エージェントを固定';
   $('#cards').append(card);
@@ -50,7 +53,55 @@ function renderCard(i) {
   card.querySelector('h2').textContent = name;
   card.querySelector('.role img').src = roleIcon(role);
   card.querySelector('.role span').textContent = roles[role];
-  card.querySelector('button').setAttribute('aria-label', name + 'を固定');
+  card.querySelector('.choose').setAttribute('aria-label', name + 'を変更');
+  card.querySelector('.lock').setAttribute('aria-label', name + 'を固定');
+}
+
+const picker = $('#picker');
+$('#closePicker').onclick = () => picker.close();
+
+function openPicker(index) {
+  const input = cards[index].querySelector('input');
+  $('#pickerTitle').textContent = (input.value.trim() || input.placeholder) + ' のエージェント';
+  const choices = $('#choices');
+  choices.replaceChildren();
+  const ids = agents.map((_, id) => id).sort((a, b) => agents[a][0].localeCompare(agents[b][0], 'ja'));
+  for (const id of ids) {
+    const [name, role, color] = agents[id];
+    const other = team.indexOf(id);
+    const option = document.createElement('button');
+    option.style.setProperty('--accent', color);
+    const portrait = new Image();
+    portrait.src = './assets/' + id + '.webp';
+    portrait.alt = '';
+    const icon = new Image();
+    icon.src = roleIcon(role);
+    icon.alt = roles[role];
+    option.append(portrait, icon, name);
+
+    if (other !== -1) {
+      const badge = document.createElement('span');
+      const fixed = cards[other].querySelector('.choose').disabled;
+      option.disabled = fixed;
+      if (other === index) option.setAttribute('aria-current', 'true');
+      badge.textContent = fixed ? '固定中' : other === index ? '選択中' : '0' + (other + 1) + ' と交換';
+      option.append(badge);
+    }
+    option.onclick = () => {
+      picker.close();
+      if (other === index) return;
+      if (other !== -1) {
+        team[other] = team[index];
+        renderCard(other);
+      }
+      team[index] = id;
+      renderCard(index);
+      if (other !== -1) notify('0' + (index + 1) + ' と 0' + (other + 1) + ' の担当を入れ替えました');
+    };
+    choices.append(option);
+  }
+  picker.showModal();
+  choices.scrollTop = 0;
 }
 
 function renderMap() {
@@ -107,7 +158,7 @@ $('#share').onclick = async () => {
   notify('結果をコピーしました');
 };
 
-$('#guide').onclick = () => $('dialog').showModal();
+$('#guide').onclick = () => $('#helpDialog').showModal();
 for (const id of [2, 0, 1, 3]) {
   const icon = new Image();
   icon.src = roleIcon(id);
